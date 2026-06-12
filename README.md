@@ -26,7 +26,7 @@ size_categories:
 
 This dataset is a multilingual question-answering benchmark designed to evaluate Retrieval-Augmented Generation (RAG) systems in the domain of Indian labor migration to Russia. It covers the full onboarding lifecycle: visa and work permit procedures, housing, salary and contracts, SIM card registration, money transfers, healthcare, language requirements, and worker rights and safety.
 
-The dataset contains **257 question-answer pairs** spanning English, Russian, Hindi (Devanagari), and Hindi (Roman transliteration). Questions were collected from three source tiers: authentic community posts (Reddit r/AskARussian, r/Moscow, r/GeopoliticsIndia, r/IWantOut, r/expats; YouTube Hindi-language videos), official government and financial FAQ pages, and analytical reviews of the migration domain. The accompanying corpus of 27 documents in Russian provides the knowledge base against which RAG systems are evaluated.
+The dataset contains **257 question-answer pairs** spanning English, Russian, Hindi (Devanagari), and Hindi (Roman transliteration). Questions were collected from three source tiers: authentic community posts (Reddit r/AskARussian, r/Moscow, r/GeopoliticsIndia, r/IWantOut, r/expats; YouTube Hindi-language videos), official government and financial FAQ pages, and analytical reviews of the migration domain. The accompanying corpus of 28 documents in Russian provides the knowledge base against which RAG systems are evaluated.
 
 A key feature of this dataset is the **anti-hallucination test dimension**: 20% of questions (questions marked `answerable: false`) have no correct answer derivable from the provided corpus. These probes test whether a RAG system correctly says "I don't know" rather than confabulating an answer. The benchmark includes RAGAS metrics from ablation experiments comparing GigaChat, Qwen 2.5-72B, and Qwen3-235B generators across Hindi and Russian query languages.
 
@@ -57,9 +57,7 @@ corpus/
   daily_life_adaptation_2026.md
   documents_visa_workpermit_2026.md
   dormitory_rules.md
-  emergency_indian_embassy.md
   emergency_mea_numbers.md
-  employment_contract_mmc.md
   healthcare_medcommission_2026.md
   housing_options_2026.md
   hr_guide_india_workers.md
@@ -76,7 +74,6 @@ corpus/
   partner_mobile.md       — synthetic
   partner_salary.md       — synthetic
   russian_language_exam_2026.md
-  safety_briefing_foreigners.md
   safety_construction_site.md
   safety_memo_foreign_workers.md
   safety_rights_madad_2026.md
@@ -118,7 +115,7 @@ Each line in `qa.jsonl` is a JSON object with the following fields:
 | `healthcare` | VHI/DMS insurance, medical commission, emergency care |
 | `russian_language` | Language exam requirements, exemptions, learning resources |
 | `safety_rights` | Worker rights, emergency contacts, MADAD portal |
-| `sber_products` | RAG anti-hallucination probes: questions about partner bank products not in public corpus |
+| `partner_products` | RAG anti-hallucination probes: questions about partner bank products not in public corpus |
 | `daily_life` | Climate, food, Indian community, cultural adaptation |
 
 ### Source Types
@@ -162,12 +159,8 @@ This public release differs from the internal evaluation corpus in the following
 ### Excluded Documents (8 files)
 
 **Proprietary product documents (6 files) — not included:**
-- `sber_card_migrant.md` — Sberbank migrant debit card product sheet
-- `sber_deposit_nonresident.md` — Sberbank non-resident deposit product sheet
-- `sber_dms_migrant.md` — Sberbank voluntary health insurance product sheet
-- `sber_mobile_migrant.md` — Sberbank mobile operator product sheet
-- `sber_prime_zarplatnyi.md` — Sberbank SberPrime salary project product sheet
-- `sber_zdorovye_migrant.md` — Sberbank health service product sheet
+
+6 proprietary third-party product documents (bank / telecom / insurance product sheets) were excluded for licensing reasons and replaced with 6 clearly-labeled synthetic example documents (`partner_*.md`).
 
 **Copyright-restricted documents (2 files) — not included:**
 - `employment_contract_garant.md` — content from GARANT legal database (chapter 50.1 of the Russian Labor Code); GARANT reserves copyright on its document corpus
@@ -181,16 +174,11 @@ These synthetic documents allow users to test RAG pipelines end-to-end on all pr
 
 ### Brand Name Genericization in Retained Documents
 
-The following substitutions were applied to documents that are included:
+Brand-specific product and service references in the retained corpus documents were genericized to neutral "partner" wording (e.g. a specific bank card → "partner bank card"). Third-party services unrelated to the genericization were preserved.
 
-- `kuper_migrant.md`: "Купер (СберМаркет)" → "Партнёр-Маркет (сервис доставки продуктов)"; "карта Сбера" / "карта Сбербанка" → "карта банка-партнёра"; "Сбербанк" (as bank name) → "банк-партнёр"; "СберПэй" → "Pay-сервис банка-партнёра"; "Sber eCommerce" → "Partner eCommerce". Яндекс Еда references preserved (third-party service).
-- `daily_life_adaptation_2026.md`: "СберМаркет" → "маркетплейс-партнёр"; "СберБанк Онлайн" → "мобильное приложение банка"; direct Sberbank product recommendations genericized.
-- `money_transfer_channels_2026.md`: Sberbank in "banks that accept foreigners" context changed to "крупные российские банки"; crypto P2P bank reference genericized.
-- `sim_card_gosuslugi_ruid_2026.md`: "Сбер" as operator/bank reference in biometrics context changed to "банк-партнёр (например, Т-Банк, ВТБ)".
+### Q&A Records: partner_products Category
 
-### Q&A Records: sber_products Category
-
-The four questions in the `sber_products` category (q099, q100, q101, q111) are **retained** in the public dataset. These questions test whether a RAG system correctly handles queries about products that are not present in the corpus. They are valid anti-hallucination evaluation probes. In `answer_hint` fields, "Sberbank" has been replaced with "partner bank" for consistency with the genericized corpus.
+The four questions in the `partner_products` category (q099, q100, q101, q111) are **retained** in the public dataset. These questions test whether a RAG system correctly handles queries about products that are not present in the corpus. They are valid anti-hallucination evaluation probes. Question text and `answer_hint` fields use neutral "partner bank" wording consistent with the genericized corpus.
 
 ## Personal and Sensitive Information
 
@@ -223,11 +211,11 @@ If you use this dataset in your research, please cite:
 
 ## Limitations
 
-- **Coverage gap**: 87% of questions (those not in the `sber_products` category) were collected before their corresponding corpus documents were available. This means many questions are genuinely unanswerable by the provided corpus and will produce "not in knowledge base" responses in a well-functioning RAG system. This is by design — it measures the system's closed-world behavior.
+- **Coverage gap**: 87% of questions (those not in the `partner_products` category) were collected before their corresponding corpus documents were available. This means many questions are genuinely unanswerable by the provided corpus and will produce "not in knowledge base" responses in a well-functioning RAG system. This is by design — it measures the system's closed-world behavior.
 - **Temporal scope**: Documents were scraped in May 2026. Legal requirements (biometrics, SIM registration, RuID) and transfer service availability change frequently. Verify key facts before production use.
 - **Language imbalance**: English dominates (225/257 records). Hindi and Russian subsets are small and should be treated as preliminary language parity benchmarks rather than statistically robust test sets.
 - **Reddit noise**: Questions sourced from Reddit include off-topic, loosely related, and politically biased questions (retained deliberately as real-world noise in the `community_forum` source type). Filter by `source_type` if you need only high-quality domain questions.
-- **Proprietary corpus gap**: The 6 excluded Sberbank product documents created the `sber_products` anti-hallucination category. Users who add their own bank product documents to the corpus can convert these from unanswerable to answerable probes.
+- **Proprietary corpus gap**: The 6 excluded proprietary product documents created the `partner_products` anti-hallucination category. Users who add their own bank or product documents to the corpus can convert these from unanswerable to answerable probes.
 - **RAGAS metrics**: The benchmark metrics in `benchmark/ragas_metrics.json` were computed on the full 35-question internal evaluation subset that included proprietary documents. Scores on the public corpus will differ.
 
 ---
@@ -245,6 +233,6 @@ If you use this dataset in your research, please cite:
 
 **Особенность:** 20% вопросов помечены `answerable: false` — они проверяют, правильно ли система отвечает «не знаю», не выдумывая ответ (anti-hallucination тест).
 
-**Изменения для публичного релиза:** 6 проприетарных документов продуктов Сбербанка исключены, заменены 6 синтетическими аналогами с обезличенными названиями. Упоминания бренда «Сбербанк» в оставшихся документах заменены на «банк-партнёр» и аналогичные нейтральные формулировки.
+**Изменения для публичного релиза:** проприетарные документы продуктов третьих сторон исключены и заменены синтетическими аналогами; бренд-специфичные упоминания в оставшихся документах обобщены до нейтральных формулировок («банк-партнёр» и т.п.).
 
 **Лицензия:** CC BY 4.0.
