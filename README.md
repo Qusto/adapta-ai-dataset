@@ -202,7 +202,7 @@ This dataset is released under the **Creative Commons Attribution 4.0 Internatio
 
 You are free to share and adapt the material for any purpose, including commercial use, provided you give appropriate credit:
 
-> AdaptaAI Contributors. *AdaptaAI: Multilingual RAG Benchmark for Labor Migration Onboarding*. 2026. https://huggingface.co/datasets/adapta-ai/migrant-onboarding-qa
+> AdaptaAI Contributors. *AdaptaAI: Multilingual RAG Benchmark for Labor Migration Onboarding*. 2026. https://huggingface.co/datasets/Qusto/adapta-migrant-onboarding
 
 The corpus documents in `corpus/` retain the licenses of their original sources where applicable. Official government documents (migration guides, embassy information) are in the public domain. Documents derived from publicly accessible web content are included under fair use for research and benchmarking purposes. Synthetic documents (`partner_*.md`) are original works released under CC BY 4.0.
 
@@ -215,7 +215,7 @@ If you use this dataset in your research, please cite:
   title     = {{AdaptaAI}: Multilingual {RAG} Benchmark for Labor Migration Onboarding},
   author    = {AdaptaAI Contributors},
   year      = {2026},
-  url       = {https://huggingface.co/datasets/adapta-ai/migrant-onboarding-qa},
+  url       = {https://huggingface.co/datasets/Qusto/adapta-migrant-onboarding},
   license   = {cc-by-4.0},
   note      = {257 Q\&A pairs across English, Russian, Hindi and Hindi-Roman for evaluating RAG systems in the Indian labor migration to Russia domain}
 }
